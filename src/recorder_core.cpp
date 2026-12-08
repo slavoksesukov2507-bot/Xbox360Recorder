@@ -1,5 +1,3 @@
-
-
 #include "recorder_core.h"
 
 namespace x360rec {
@@ -12,6 +10,7 @@ bool RecorderCore::update(const InputState& input) {
         (input.buttons & combo) == combo;
 
     const bool pressed = combo_down && !combo_was_down_;
+
     combo_was_down_ = combo_down;
 
     if (pressed) {
@@ -22,9 +21,11 @@ bool RecorderCore::update(const InputState& input) {
 }
 
 void RecorderCore::move_selection(int direction) {
-    if (direction == 0) return;
+    if (direction == 0) {
+        return;
+    }
 
-    int count = static_cast<int>(MenuItem::Count);
+    const int count = static_cast<int>(MenuItem::Count);
     int current = static_cast<int>(state_.selected);
 
     current = (current + direction) % count;
