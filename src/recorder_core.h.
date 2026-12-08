@@ -13,8 +13,10 @@ enum class MenuItem : std::uint8_t {
     StartRecording,
     StopRecording,
     SaveToUsb,
-    Settings,
     Gallery,
+    Settings,
+    UsbStatus,
+    Exit,
     Count
 };
 
