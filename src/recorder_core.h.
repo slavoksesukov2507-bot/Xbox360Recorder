@@ -1,0 +1,46 @@
+#pragma once
+#include <cstdint>
+
+namespace x360rec {
+
+enum Button : std::uint16_t {
+    BACK = 0x0020,
+    LEFT_SHOULDER = 0x0100,
+    RIGHT_SHOULDER = 0x0200
+};
+
+enum class MenuItem : std::uint8_t {
+    StartRecording,
+    StopRecording,
+    SaveToUsb,
+    Settings,
+    Gallery,
+    Count
+};
+
+struct InputState {
+    std::uint16_t buttons = 0;
+};
+
+struct CoreState {
+    bool menu_open = false;
+    bool recording = false;       // Пока только логическое состояние UI.
+    bool usb_checked = false;     // Пока нет реального доступа к USB.
+    MenuItem selected = MenuItem::StartRecording;
+};
+
+class RecorderCore {
+public:
+    // Возвращает true только один раз при новом нажатии всей комбинации.
+    bool update(const InputState& input);
+
+    void move_selection(int direction);
+    void activate_selected();
+    const CoreState& state() const { return state_; }
+
+private:
+    CoreState state_{};
+    bool combo_was_down_ = false;
+};
+
+} // namespace x360rec
