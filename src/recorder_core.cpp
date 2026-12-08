@@ -1,4 +1,4 @@
-#include "recorder_core.h"
+#include "recorder_core.h."
 
 namespace x360rec {
 
