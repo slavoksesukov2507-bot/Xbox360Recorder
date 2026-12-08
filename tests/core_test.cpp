@@ -1,4 +1,4 @@
-#include "../src/recorder_core.h"
+#include "../src/recorder_core.h."
 #include <cassert>
 #include <cstdint>
 #include <iostream>
