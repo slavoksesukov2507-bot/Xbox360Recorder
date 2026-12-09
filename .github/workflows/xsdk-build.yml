@@ -1,4 +1,4 @@
-name: Build test Xbox 360 XEX
+name: Build Xbox 360 XEX
 
 on:
   workflow_dispatch:
@@ -9,6 +9,8 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v4
+
       - name: Install dependencies
         run: |
           sudo apt-get update
@@ -17,14 +19,28 @@ jobs:
       - name: Get XSDK
         run: git clone https://github.com/xenosworks/xsdk.git xsdk-sdk
 
+      - name: Restore toolchain
+        id: toolchain
+        uses: actions/cache@v4
+        with:
+          path: ~/xsdk-gcc
+          key: xsdk-gcc-${{ hashFiles('xsdk-sdk/tools/toolchain/**') }}
+
       - name: Build XSDK toolchain
+        if: steps.toolchain.outputs.cache-hit != 'true'
         run: bash xsdk-sdk/tools/toolchain/build.sh
 
-      - name: Build test XEX
+      - name: Build XSDK
         run: make -C xsdk-sdk
+
+      - name: Build recorder XEX
+        run: |
+          cmake -S app -B out -G Ninja -DCMAKE_TOOLCHAIN_FILE="$PWD/xsdk-sdk/cmake/xsdk.cmake" -DCMAKE_BUILD_TYPE=RelWithDebInfo
+          cmake --build out
 
       - name: Save XEX
         uses: actions/upload-artifact@v4
         with:
-          name: xbox360-test-xex
-          path: xsdk-sdk/build/*.xex
+          name: xbox360-recorder
+          path: out/recorder.xex
+
