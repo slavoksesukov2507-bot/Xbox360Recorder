@@ -37,10 +37,14 @@ jobs:
         run: |
           cmake -S app -B out -G Ninja -DCMAKE_TOOLCHAIN_FILE="$PWD/xsdk-sdk/cmake/xsdk.cmake" -DCMAKE_BUILD_TYPE=RelWithDebInfo
           cmake --build out
+          cmake -S plugin -B out-plugin -G Ninja -DCMAKE_TOOLCHAIN_FILE="$PWD/xsdk-sdk/cmake/xsdk.cmake" -DCMAKE_BUILD_TYPE=RelWithDebInfo
+          cmake --build out-plugin
+          mkdir -p dist
+          cp out/recorder.xex dist/recorder.xex
+          cp out-plugin/recorder_plugin_obj.xex dist/recorder_plugin.xex
 
       - name: Save XEX
         uses: actions/upload-artifact@v4
         with:
           name: xbox360-recorder
-          path: out/recorder.xex
-
+          path: dist/*.xex
