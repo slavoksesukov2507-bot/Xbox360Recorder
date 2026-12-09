@@ -43,8 +43,17 @@ jobs:
           cp out/recorder.xex dist/recorder.xex
           cp out-plugin/recorder_plugin_obj.xex dist/recorder_plugin.xex
 
-      - name: Save XEX
+      - name: List built files
+        run: ls -la dist
+
+      - name: Save recorder XEX
         uses: actions/upload-artifact@v4
         with:
           name: xbox360-recorder
-          path: dist/*.xex
+          path: dist/recorder.xex
+
+      - name: Save plugin XEX
+        uses: actions/upload-artifact@v4
+        with:
+          name: xbox360-recorder-plugin
+          path: dist/recorder_plugin.xex
