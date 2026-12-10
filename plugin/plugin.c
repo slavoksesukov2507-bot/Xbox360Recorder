@@ -29,7 +29,7 @@ static const char *running(void)
 
 static void dump_video(uint32_t number)
 {
-	DISPLAY_INFO info = { 0 };
+	DISPLAY_INFO info;
 	VdGetCurrentDisplayInformation(&info);
 	xsdk_plugin_log("recorder plugin v4: dump #%u, running: %s", (unsigned)number, running());
 	xsdk_plugin_log("  front buffer %ux%u, color %u, pixel %u; display %ux%u (actual width %u)",
